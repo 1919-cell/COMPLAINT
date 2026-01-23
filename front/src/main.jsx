@@ -5,11 +5,11 @@ import './index.css'
 import axios from 'axios'
 
 // Configure axios based on environment
-// In production (Render), use relative path '/api'
-// In development, use localhost
-const API_BASE_URL = import.meta.env.PROD 
-  ? '/api'  
-  : 'http://localhost:5000/api';
+// In production, use Render backend URL
+// In development, keep localhost
+const API_BASE_URL = import.meta.env.PROD
+  ? 'https://complaint-e50e.onrender.com/api'  // Updated production URL
+  : 'http://localhost:5000/api';               // Local development remains the same
 
 axios.defaults.baseURL = API_BASE_URL;
 axios.defaults.headers.common['Content-Type'] = 'application/json';
