@@ -1,0 +1,20 @@
+{
+  "name": "student-complaint-system",
+  "version": "1.0.0",
+  "description": "Anonymous Student Complaint Management System",
+  "main": "back/server.js",
+  "scripts": {
+    "install-backend": "cd back && npm install",
+    "install-frontend": "cd front && npm install",
+    "build-frontend": "cd front && npm run build",
+    "start": "cd back && node server.js",
+    "dev-backend": "cd back && npm run dev",
+    "dev-frontend": "cd front && npm run dev"
+  },
+  "keywords": ["complaint", "student", "anonymous", "management"],
+  "author": "group 3",
+  "license": "",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

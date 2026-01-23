@@ -13,9 +13,15 @@ connectDB();
 // Initialize admin account
 initializeAdmin();
 
-// Middleware - CORS must be configured BEFORE routes
+// CORS configuration for production and development
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://127.0.0.1:3000'],
+  origin: function(origin, callback) {
+    // Allow requests with no origin (mobile apps, Postman, etc.)
+    if (!origin) return callback(null, true);
+    
+    // In production, allow all origins or specify your frontend URL
+    callback(null, true);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -27,82 +33,77 @@ app.use(express.urlencoded({ extended: true }));
 // Serve uploaded files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Add request logging for debugging
+// Serve static frontend files in production
+if (process.env.NODE_ENV === 'production') {
+  const frontendPath = path.join(__dirname, '../frontend/dist');
+  app.use(express.static(frontendPath));
+  console.log('✅ Serving static files from:', frontendPath);
+}
+
+// Request logging
 app.use((req, res, next) => {
   console.log(`${new Date().toISOString()} - ${req.method} ${req.path}`);
   next();
 });
 
-// Routes
+// API Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tokens', require('./routes/tokens'));
 app.use('/api/complaints', require('./routes/complaints'));
 
-// Health check
-app.get('/', (req, res) => {
+// Health check endpoint
+app.get('/api/health', (req, res) => {
   res.json({ 
     message: 'Student Complaint System API',
     status: 'running',
-    timestamp: new Date().toISOString(),
-    endpoints: {
-      auth: '/api/auth',
-      tokens: '/api/tokens',
-      complaints: '/api/complaints'
-    }
-  });
-});
-
-// Test endpoint
-app.get('/api/test', (req, res) => {
-  res.json({ 
-    message: 'API is working correctly',
+    environment: process.env.NODE_ENV || 'development',
     timestamp: new Date().toISOString()
   });
 });
 
-// 404 handler - must be after all routes
-app.use((req, res) => {
+// Serve frontend for any non-API route in production (React routing)
+if (process.env.NODE_ENV === 'production') {
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+  });
+}
+
+// 404 handler for API routes
+app.use('/api/*', (req, res) => {
   res.status(404).json({ 
-    message: 'Route not found',
-    path: req.path,
-    method: req.method
+    message: 'API route not found',
+    path: req.path
   });
 });
 
-// Error handling middleware - must be last
+// Global error handling middleware
 app.use((err, req, res, next) => {
-  console.error('Error occurred:');
-  console.error('Path:', req.path);
-  console.error('Method:', req.method);
-  console.error('Error:', err.message);
-  console.error('Stack:', err.stack);
+  console.error('❌ Server Error:', err.message);
+  console.error(err.stack);
   
   res.status(err.status || 500).json({ 
     message: err.message || 'Server error',
-    error: process.env.NODE_ENV === 'development' ? err.message : 'Internal server error'
+    error: process.env.NODE_ENV === 'development' ? err.stack : 'Internal server error'
   });
 });
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log('═══════════════════════════════════════════');
-  console.log(` Server running on http://localhost:${PORT}`);
-  console.log(`API available at http://localhost:${PORT}/api`);
-  console.log(` Admin email: ${process.env.ADMIN_EMAIL || 'admin@12345'}`);
-  console.log(` Admin password: ${process.env.ADMIN_PASSWORD || 'admin12345'}`);
+  console.log(`✅ Server running on port ${PORT}`);
+  console.log(`✅ Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`✅ Admin Email: ${process.env.ADMIN_EMAIL || 'admin@12345'}`);
   console.log('═══════════════════════════════════════════');
 });
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
-  console.error('Unhandled Rejection:', err.message);
-  console.error('Stack:', err.stack);
+  console.error('❌ Unhandled Promise Rejection:', err);
 });
 
 // Handle uncaught exceptions
 process.on('uncaughtException', (err) => {
-  console.error('Uncaught Exception:', err.message);
-  console.error('Stack:', err.stack);
+  console.error('❌ Uncaught Exception:', err);
   process.exit(1);
 });
