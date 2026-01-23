@@ -62,9 +62,11 @@ app.get('/api/health', (req, res) => {
 });
 
 // Serve frontend for any non-API route in production (React routing)
+// ✅ Fixed PathError by using regex instead of '*'
 if (process.env.NODE_ENV === 'production') {
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../front/dist/index.html'));
+  const frontendPath = path.join(__dirname, '../front/dist');
+  app.get(/^(?!\/api).*/, (req, res) => {
+    res.sendFile(path.join(frontendPath, 'index.html'));
   });
 }
 
