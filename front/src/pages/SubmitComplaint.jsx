@@ -24,7 +24,7 @@ const SubmitComplaint = () => {
   }
 
   const handleFiles = (selectedFiles) => {
-    // Validate file types and sizes
+    
     const validFiles = selectedFiles.filter(file => {
       const isImage = file.type.startsWith('image/')
       const isVideo = file.type.startsWith('video/')
@@ -41,7 +41,7 @@ const SubmitComplaint = () => {
       return true
     })
 
-    // Limit to 5 files total
+    
     const newFiles = [...files, ...validFiles].slice(0, 5)
     setFiles(newFiles)
   }
@@ -191,14 +191,14 @@ const SubmitComplaint = () => {
               Click or drag files here to upload
             </p>
             <p style={{ fontSize: '13px', color: '#7f8c8d' }}>
-              Images and videos only • Max 5 files • 50MB each
+              Image
             </p>
             <input
               id="fileInput"
               type="file"
               className="file-input"
               multiple
-              accept="image/*,video/*"
+              accept="image/*"
               onChange={handleFileChange}
               disabled={loading || success || files.length >= 5}
             />

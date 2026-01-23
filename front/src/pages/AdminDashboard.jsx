@@ -3,6 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { useAuth } from '../hooks/useAuth'
 
+const API_BASE_URL = import.meta.env.PROD
+  ? 'https://complaint-e50e.onrender.com/api'  // Updated production URL
+  : 'http://localhost:5000/api';               // Local development remains the same
+
+
+
 const AdminDashboard = () => {
   const [complaints, setComplaints] = useState([])
   const [loading, setLoading] = useState(true)
@@ -49,7 +55,7 @@ const AdminDashboard = () => {
     setSubmitting({ ...submitting, [complaintId]: true })
 
     try {
-      await axios.put(`/api/complaints/feedback/${complaintId}`, {
+      await axios.put(`/complaints/feedback/${complaintId}`, {
         feedback: data.feedback,
         status: data.status || 'reviewed'
       })
@@ -148,10 +154,10 @@ const AdminDashboard = () => {
                     <h4>Attached Evidence ({complaint.files.length} file{complaint.files.length > 1 ? 's' : ''})</h4>
                     <div className="file-preview">
                       {complaint.files.map((file, index) => (
-                        <div key={index} className="file-preview-item">
+                        <div key={index} className="file-preview-item" style={{ position: 'relative' }}>
                           {file.mimetype.startsWith('image/') ? (
                             <img 
-                              src={`http://localhost:5000/${file.path}`} 
+                              src={`${API_BASE_URL}/${file.path}`} 
                               alt={file.originalName}
                               onError={(e) => {
                                 e.target.style.display = 'none'
@@ -161,11 +167,11 @@ const AdminDashboard = () => {
                           ) : file.mimetype.startsWith('video/') ? (
                             <video 
                               controls
-                              src={`http://localhost:5000/${file.path}`}
+                              src={`${API_BASE_URL}/${file.path}`}
                             />
                           ) : null}
                           <div className="file-type-icon" style={{ display: 'none' }}>
-                            📎
+                            file
                           </div>
                           <div style={{ 
                             padding: '10px', 
