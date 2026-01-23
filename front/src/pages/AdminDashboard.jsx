@@ -18,7 +18,7 @@ const AdminDashboard = () => {
 
   const fetchComplaints = async () => {
     try {
-      const response = await axios.get('/api/complaints/all')
+      const response = await axios.get('/complaints/all')
       setComplaints(response.data.complaints)
       setLoading(false)
     } catch (err) {

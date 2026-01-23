@@ -22,7 +22,7 @@ const CheckStatus = () => {
     setLoading(true)
 
     try {
-      const response = await axios.get(`/api/complaints/status/${checkToken.trim()}`)
+      const response = await axios.get(`/complaints/status/${checkToken.trim()}`)
       setComplaint(response.data)
     } catch (err) {
       console.error('Status check error:', err)

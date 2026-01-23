@@ -17,7 +17,7 @@ const StudentDashboard = () => {
 
   const fetchTokens = async () => {
     try {
-      const response = await axios.get('/api/tokens/my-tokens')
+      const response = await axios.get('/tokens/my-tokens')
       setTokens(response.data.tokens)
     } catch (err) {
       console.error('Fetch tokens error:', err)
@@ -31,7 +31,7 @@ const StudentDashboard = () => {
     setNewToken(null)
 
     try {
-      const response = await axios.post('/api/tokens/generate')
+      const response = await axios.post('/tokens/generate')
       setNewToken(response.data.token)
       fetchTokens()
     } catch (err) {

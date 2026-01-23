@@ -105,7 +105,7 @@ const SubmitComplaint = () => {
         submitData.append('files', file)
       })
 
-      await axios.post('/api/complaints/submit', submitData, {
+      await axios.post('/complaints/submit', submitData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
