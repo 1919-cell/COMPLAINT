@@ -33,12 +33,7 @@ app.use(express.urlencoded({ extended: true }));
 // Serve uploaded files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Serve static frontend files in production
-if (process.env.NODE_ENV === 'production') {
-  const frontendPath = path.join(__dirname, '../front/dist');
-  app.use(express.static(frontendPath));
-  console.log('✅ Serving static files from:', frontendPath);
-}
+
 
 // Request logging
 app.use((req, res, next) => {
@@ -61,14 +56,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Serve frontend for any non-API route in production (React routing)
-// ✅ Fixed PathError by using regex instead of '*'
-if (process.env.NODE_ENV === 'production') {
-  const frontendPath = path.join(__dirname, '../front/dist');
-  app.get(/^(?!\/api).*/, (req, res) => {
-    res.sendFile(path.join(frontendPath, 'index.html'));
-  });
-}
+
 
 // 404 handler for API routes (fixed wildcard for Node 25+)
 app.use(/^\/api\/.*/, (req, res) => {
@@ -80,7 +68,7 @@ app.use(/^\/api\/.*/, (req, res) => {
 
 // Global error handling middleware
 app.use((err, req, res, next) => {
-  console.error('❌ Server Error:', err.message);
+  console.error(' Server Error:', err.message);
   console.error(err.stack);
   
   res.status(err.status || 500).json({ 
@@ -93,19 +81,19 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log('═══════════════════════════════════════════');
-  console.log(`✅ Server running on port ${PORT}`);
-  console.log(`✅ Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`✅ Admin Email: ${process.env.ADMIN_EMAIL || 'admin@12345'}`);
+  console.log(` Server running on port ${PORT}`);
+  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(` Admin Email: ${process.env.ADMIN_EMAIL || 'admin@12345'}`);
   console.log('═══════════════════════════════════════════');
 });
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err) => {
-  console.error('❌ Unhandled Promise Rejection:', err);
+  console.error(' Unhandled Promise Rejection:', err);
 });
 
 // Handle uncaught exceptions
 process.on('uncaughtException', (err) => {
-  console.error('❌ Uncaught Exception:', err);
+  console.error(' Uncaught Exception:', err);
   process.exit(1);
 });
