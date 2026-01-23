@@ -35,7 +35,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Serve static frontend files in production
 if (process.env.NODE_ENV === 'production') {
-  const frontendPath = path.join(__dirname, '../frontend/dist');
+  const frontendPath = path.join(__dirname, '../front/dist');
   app.use(express.static(frontendPath));
   console.log('✅ Serving static files from:', frontendPath);
 }
@@ -64,7 +64,7 @@ app.get('/api/health', (req, res) => {
 // Serve frontend for any non-API route in production (React routing)
 if (process.env.NODE_ENV === 'production') {
   app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+    res.sendFile(path.join(__dirname, '../front/dist/index.html'));
   });
 }
 
