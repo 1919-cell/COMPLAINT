@@ -25,7 +25,7 @@ const PublicRoute = ({ children }) => {
   }
 
   if (user) {
-    // Redirect authenticated users to their respective dashboards
+    
     return <Navigate to={user.role === 'admin' ? '/admin-dashboard' : '/student-dashboard'} replace />
   }
 

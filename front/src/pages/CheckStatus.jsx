@@ -36,7 +36,7 @@ const CheckStatus = () => {
     
     if (location.state?.token) {
       setToken(location.state.token)
-      // Auto-check status after a brief delay
+      
       setTimeout(() => {
         handleCheck(location.state.token)
       }, 100)

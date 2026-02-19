@@ -4,12 +4,10 @@ import App from './App.jsx'
 import './index.css'
 import axios from 'axios'
 
-// Configure axios based on environment
-// In production, use Render backend URL
-// In development, keep localhost
+
 const API_BASE_URL = import.meta.env.PROD
-  ? 'https://complaint-e50e.onrender.com/api'  // Updated production URL
-  : 'http://localhost:5000/api';               // Local development remains the same
+  ? 'https://complaint-e50e.onrender.com/api'  
+  : 'http://localhost:5000/api';               
 
 axios.defaults.baseURL = API_BASE_URL;
 axios.defaults.headers.common['Content-Type'] = 'application/json';
@@ -17,7 +15,7 @@ axios.defaults.headers.common['Content-Type'] = 'application/json';
 console.log('🌍 Environment:', import.meta.env.MODE);
 console.log('🔗 API Base URL:', API_BASE_URL);
 
-// Axios request interceptor
+
 axios.interceptors.request.use(
   config => {
     console.log(' Request:', config.method?.toUpperCase(), config.url);
@@ -29,7 +27,7 @@ axios.interceptors.request.use(
   }
 );
 
-// Axios response interceptor
+
 axios.interceptors.response.use(
   response => {
     console.log(' Response:', response.status, response.config.url);

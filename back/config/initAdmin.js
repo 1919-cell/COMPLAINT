@@ -2,7 +2,7 @@ const User = require('../models/User');
 
 const initializeAdmin = async () => {
   try {
-    // Wait a bit for DB connection
+    
     setTimeout(async () => {
       const adminEmail = process.env.ADMIN_EMAIL || 'oden@12345';
       const adminPassword = process.env.ADMIN_PASSWORD || 'admin12345';

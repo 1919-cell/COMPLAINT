@@ -4,8 +4,8 @@ import axios from 'axios'
 import { useAuth } from '../hooks/useAuth'
 
 const API_BASE_URL = import.meta.env.PROD
-  ? 'https://complaint-e50e.onrender.com/api'  // Updated production URL
-  : 'http://localhost:5000/api';               // Local development remains the same
+  ? 'https://complaint-e50e.onrender.com/api'  
+  : 'http://localhost:5000/api';               
 
 
 

@@ -11,7 +11,7 @@ An anonymous complaint management system that allows students to submit complain
 - **Real-time Status Tracking**: Check complaint status anytime using your token
 - **Secure & Private**: Complete anonymity maintained throughout the process
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 **Frontend:**
 - React 18
@@ -26,7 +26,7 @@ An anonymous complaint management system that allows students to submit complain
 - JWT Authentication
 - Multer (File uploads)
 
-## 🚀 Local Development
+## Local Development
 
 ### Prerequisites
 - Node.js 18 or higher
@@ -36,7 +36,7 @@ An anonymous complaint management system that allows students to submit complain
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/YOUR_USERNAME/student-complaint-system.git
+git clone https://github.com/cell-1919/student-complaint-system.git
 cd student-complaint-system
 ```
 
@@ -44,8 +44,6 @@ cd student-complaint-system
 ```bash
 cd backend
 npm install
-cp .env.example .env
-# Edit .env with your configuration
 npm run dev
 ```
 
@@ -61,9 +59,9 @@ npm run dev
 - Backend API: http://localhost:5000
 
 
-**⚠️ Change these in production!**
+**Change these in production!**
 
-## 📁 Project Structure
+## Project Structure
 ```
 student-complaint-system/
 ├── backend/              # Express.js backend
@@ -83,7 +81,7 @@ student-complaint-system/
 └── package.json         # Root package.json
 ```
 
-## 🌐 Deployment
+## Deployment
 
 This application is deployed on [Render.com](https://render.com)
 
@@ -96,21 +94,18 @@ This application is deployed on [Render.com](https://render.com)
 5. Set environment variables
 6. Deploy!
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions.
 
 ##  Environment Variables
 ```env
 # Backend (.env)
 PORT=5000
 NODE_ENV=production
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_super_secret_key
 ADMIN_EMAIL=admin@12345
 ADMIN_PASSWORD=admin12345
 ```
 
 
-## 👤 Author
+## Author
 
 group 3
 

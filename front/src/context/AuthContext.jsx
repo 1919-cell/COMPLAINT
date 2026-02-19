@@ -5,7 +5,7 @@ const AuthContext = createContext(null)
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
-    // Initialize state from localStorage
+    
     const storedUser = localStorage.getItem('user')
     if (storedUser) {
       try {
@@ -24,7 +24,7 @@ const AuthProvider = ({ children }) => {
   })
 
   useEffect(() => {
-    // Set axios default header if token exists
+    
     if (token) {
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
     } else {

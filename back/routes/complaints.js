@@ -5,7 +5,7 @@ const Token = require('../models/Token');
 const { auth, adminAuth } = require('../middleware/auth');
 const upload = require('../config/multer');
 
-// Submit anonymous complaint with files
+
 router.post('/submit', upload.array('files', 5), async (req, res) => {
   try {
     const { token, complaint } = req.body;
@@ -19,7 +19,7 @@ router.post('/submit', upload.array('files', 5), async (req, res) => {
       return res.status(400).json({ message: 'Invalid or already used token' });
     }
 
-    // Process uploaded files
+  
     const files = req.files ? req.files.map(file => ({
       filename: file.filename,
       originalName: file.originalname,
@@ -52,7 +52,7 @@ router.post('/submit', upload.array('files', 5), async (req, res) => {
   }
 });
 
-// Get all complaints (admin only)
+
 router.get('/all', auth, adminAuth, async (req, res) => {
   try {
     const complaints = await Complaint.find().sort({ createdAt: -1 });
@@ -63,7 +63,7 @@ router.get('/all', auth, adminAuth, async (req, res) => {
   }
 });
 
-// Send feedback to complaint (admin only)
+
 router.put('/feedback/:id', auth, adminAuth, async (req, res) => {
   try {
     const { feedback, status } = req.body;
@@ -89,7 +89,7 @@ router.put('/feedback/:id', auth, adminAuth, async (req, res) => {
   }
 });
 
-// Check complaint status by token (public)
+
 router.get('/status/:token', async (req, res) => {
   try {
     const { token } = req.params;

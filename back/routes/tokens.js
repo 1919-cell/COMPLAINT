@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const Token = require('../models/Token');
 const { auth, studentAuth } = require('../middleware/auth');
 
-// Generate anonymous token (student only)
+
 router.post('/generate', auth, studentAuth, async (req, res) => {
   try {
     const tokenString = crypto.randomBytes(16).toString('hex');
@@ -26,7 +26,7 @@ router.post('/generate', auth, studentAuth, async (req, res) => {
   }
 });
 
-// Get all tokens for logged-in student
+
 router.get('/my-tokens', auth, studentAuth, async (req, res) => {
   try {
     const tokens = await Token.find({ studentId: req.user._id }).sort({ createdAt: -1 });
