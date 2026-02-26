@@ -1,7 +1,7 @@
-<<<<<<< HEAD
+
 
 #  Student Complaint System
->>>>>>> dc55b54f54d1f0c17909dafcd6aa8fd98e400b42
+
 
 An anonymous complaint management system that allows students to submit complaints securely without revealing their identity.
 
@@ -14,11 +14,8 @@ An anonymous complaint management system that allows students to submit complain
 - **Real-time Status Tracking**: Check complaint status anytime using your token
 - **Secure & Private**: Complete anonymity maintained throughout the process
 
-<<<<<<< HEAD
-## Tech Stack
-=======
+
 ##  Tech Stack
->>>>>>> dc55b54f54d1f0c17909dafcd6aa8fd98e400b42
 
 **Frontend:**
 - React 18
@@ -106,17 +103,13 @@ This application is deployed on [Render.com](https://render.com)
 ```env
 # Backend (.env)
 PORT=5000
-NODE_ENV=production
-ADMIN_EMAIL=admin@12345
-ADMIN_PASSWORD=admin12345
+
 ```
 
 
-<<<<<<< HEAD
+
 ## Author
-=======
-##  Author
->>>>>>> dc55b54f54d1f0c17909dafcd6aa8fd98e400b42
+
 
 group 3
 
