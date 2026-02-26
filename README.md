@@ -1,4 +1,4 @@
-# 🎓 Student Complaint System
+#  Student Complaint System
 
 An anonymous complaint management system that allows students to submit complaints securely without revealing their identity.
 
@@ -11,7 +11,7 @@ An anonymous complaint management system that allows students to submit complain
 - **Real-time Status Tracking**: Check complaint status anytime using your token
 - **Secure & Private**: Complete anonymity maintained throughout the process
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 **Frontend:**
 - React 18
@@ -26,7 +26,7 @@ An anonymous complaint management system that allows students to submit complain
 - JWT Authentication
 - Multer (File uploads)
 
-## 🚀 Local Development
+## Local Development
 
 ### Prerequisites
 - Node.js 18 or higher
@@ -110,7 +110,7 @@ ADMIN_PASSWORD=admin12345
 ```
 
 
-## 👤 Author
+##  Author
 
 group 3
 
