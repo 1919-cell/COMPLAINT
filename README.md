@@ -1,4 +1,4 @@
-# 🎓 Student Complaint System
+# Student Complaint System
 
 An anonymous complaint management system that allows students to submit complaints securely without revealing their identity.
 
