@@ -1,6 +1,5 @@
 <<<<<<< HEAD
-# Student Complaint System
-=======
+
 #  Student Complaint System
 >>>>>>> dc55b54f54d1f0c17909dafcd6aa8fd98e400b42
 
