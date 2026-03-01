@@ -1,4 +1,5 @@
 
+
 #  Student Complaint System
 
 
@@ -15,7 +16,6 @@ An anonymous complaint management system that allows students to submit complain
 
 
 ##  Tech Stack
-
 
 **Frontend:**
 - React 18
@@ -103,10 +103,9 @@ This application is deployed on [Render.com](https://render.com)
 ```env
 # Backend (.env)
 PORT=5000
-NODE_ENV=production
-ADMIN_EMAIL=admin@12345
-ADMIN_PASSWORD=admin12345
+
 ```
+
 
 
 
